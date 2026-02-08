@@ -1,0 +1,158 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* 🌈 Background */
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, #ffd6e8, transparent 40%),
+    radial-gradient(circle at bottom right, #d4c2ff, transparent 45%),
+    linear-gradient(180deg, #ff7eb3, #ff758c);
+  color: #fff;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* 💖 Floating hearts */
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hearts span {
+  position: absolute;
+  font-size: 1.8rem;
+  animation: floatUp 12s linear infinite;
+  opacity: 0.5;
+}
+
+.hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.hearts span:nth-child(2) { left: 30%; animation-delay: 3s; }
+.hearts span:nth-child(3) { left: 50%; animation-delay: 6s; }
+.hearts span:nth-child(4) { left: 70%; animation-delay: 1s; }
+.hearts span:nth-child(5) { left: 90%; animation-delay: 4s; }
+
+@keyframes floatUp {
+  from {
+    transform: translateY(110vh);
+  }
+  to {
+    transform: translateY(-10vh);
+  }
+}
+
+/* Main sections above background */
+.gallery,
+.question {
+  position: relative;
+  z-index: 2;
+}
+
+/* 💎 Gallery */
+.gallery {
+  padding: 30px 15px;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin-bottom: 25px;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ✨ Glass cards */
+.card {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 22px;
+  padding: 16px;
+  margin-bottom: 22px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  animation: fadeUp 0.8s ease both;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 16px;
+}
+
+.card p {
+  margin-top: 12px;
+  font-size: 1rem;
+}
+
+/* 💘 Question section */
+.question {
+  margin: 50px 0 90px;
+  padding: 0 15px;
+}
+
+.question h2 {
+  font-size: 2rem;
+  margin-bottom: 28px;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* 🎀 Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+button {
+  padding: 16px 30px;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#yesBtn {
+  background: linear-gradient(135deg, #ff2f68, #ff6fa5);
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(255,47,104,0.5);
+}
+
+#noBtn {
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* 🎉 Confetti canvas */
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablets */
+@media (min-width: 768px) {
+  .gallery {
+    max-width: 720px;
+    margin: auto;
+  }
+}
